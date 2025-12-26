@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="FitRockApp.Pages.DashboardPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="FitRock">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+
+            <!-- Başlık -->
+            <Label
+                Text="FitRock Dashboard"
+                FontSize="24"
+                FontAttributes="Bold"
+                HorizontalOptions="Center" />
+
+            <!-- Mod bilgisi -->
+            <Label
+                x:Name="LblMode"
+                Text="Mod: -"
+                FontAttributes="Italic"
+                Opacity="0.7"
+                HorizontalOptions="Center" />
+
+            <!-- 3 HALKA -->
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="14" HorizontalOptions="Center">
+
+                <GraphicsView
+                    x:Name="RingSteps"
+                    HeightRequest="140"
+                    WidthRequest="140"
+                    Grid.Column="0" />
+
+                <GraphicsView
+                    x:Name="RingHr"
+                    HeightRequest="140"
+                    WidthRequest="140"
+                    Grid.Column="1" />
+
+                <GraphicsView
+                    x:Name="RingCal"
+                    HeightRequest="140"
+                    WidthRequest="140"
+                    Grid.Column="2" />
+
+            </Grid>
+
+            <!-- BUTONLAR -->
+            <Button
+                Text="Etkinlik Kaydet (SQLite)"
+                Clicked="OnSave"
+                HeightRequest="52"
+                CornerRadius="12" />
+
+            <Button
+                Text="Geçmişe Git"
+                Clicked="OnGoHistory"
+                HeightRequest="52"
+                CornerRadius="12" />
+
+            <Button
+    Text="Simülasyonu Başlat"
+    Clicked="OnStartSimulation"
+    HeightRequest="52"
+    CornerRadius="12" />
+
+            <Button
+    Text="Simülasyonu Durdur"
+    Clicked="OnStopSimulation"
+    HeightRequest="52"
+    CornerRadius="12" />
+
+            <Button
+                Text="Sıfırla"
+                Clicked="OnReset"
+                HeightRequest="52"
+                CornerRadius="12" />
+
+            <Button
+                Text="SQLite Geçmişi Temizle"
+                Clicked="OnClearHistory"
+                BackgroundColor="IndianRed"
+                TextColor="White"
+                HeightRequest="52"
+                CornerRadius="12" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

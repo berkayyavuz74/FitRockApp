@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="FitRockApp.Pages.StopwatchPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Kronometre">
+
+    <VerticalStackLayout Padding="16" Spacing="16">
+
+        <Label Text="Kronometre"
+               FontSize="24"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+        <Frame Padding="16" CornerRadius="16">
+            <Label x:Name="LblTime"
+                   Text="00:00.0"
+                   FontSize="48"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"/>
+        </Frame>
+
+        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+            <Button Grid.Column="0" Text="Başlat" Clicked="OnStart"/>
+            <Button Grid.Column="1" Text="Durdur" Clicked="OnStop"/>
+            <Button Grid.Column="2" Text="Sıfırla" Clicked="OnReset"/>
+        </Grid>
+
+        <Label x:Name="LblStatus" Text="Hazır" HorizontalOptions="Center"/>
+
+    </VerticalStackLayout>
+</ContentPage>

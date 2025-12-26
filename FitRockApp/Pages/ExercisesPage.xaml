@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="FitRockApp.Pages.ExercisesPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Fitness Hareketleri">
+
+    <CollectionView x:Name="CvExercises" SelectionMode="Single" SelectionChanged="OnSelect"
+                    Margin="12">
+        <CollectionView.ItemTemplate>
+            <DataTemplate>
+                <Grid Padding="10" ColumnDefinitions="90,*" RowDefinitions="Auto,Auto"
+                      BackgroundColor="#FFFFFF" Margin="0,0,0,10">
+                    <Image x:Name="Img"
+       HeightRequest="260"
+       Aspect="AspectFit" />
+
+
+                    <VerticalStackLayout Grid.Column="1" Spacing="4">
+                        <Label Text="{Binding Name}" FontSize="18" FontAttributes="Bold"/>
+                        <Label Text="{Binding Tips}" Opacity="0.7" LineBreakMode="TailTruncation" />
+                    </VerticalStackLayout>
+                </Grid>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+</ContentPage>

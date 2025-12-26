@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="FitRockApp.Pages.BmiCaloriesPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="BMI - Kalori">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+
+            <Label Text="BMI - Günlük Kalori"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Frame Padding="14" CornerRadius="16">
+                <VerticalStackLayout Spacing="10">
+
+                    <Label Text="Boy (cm)" />
+                    <Entry x:Name="EntHeight" Keyboard="Numeric" Placeholder="örn: 175" />
+
+                    <Label Text="Kilo (kg)" />
+                    <Entry x:Name="EntWeight" Keyboard="Numeric" Placeholder="örn: 78" />
+
+                    <Label Text="Yaş" />
+                    <Entry x:Name="EntAge" Keyboard="Numeric" Placeholder="örn: 22" />
+
+                    <Label Text="Cinsiyet" />
+                    <Picker x:Name="PckGender" Title="Seçiniz">
+                        <Picker.Items>
+                            <x:String>Erkek</x:String>
+                            <x:String>Kadın</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <Label Text="Aktivite Seviyesi" />
+                    <Picker x:Name="PckActivity" Title="Seçiniz">
+                        <Picker.Items>
+                            <x:String>Hareketsiz (1.2)</x:String>
+                            <x:String>Hafif (1.375)</x:String>
+                            <x:String>Orta (1.55)</x:String>
+                            <x:String>Yüksek (1.725)</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <Button Text="Hesapla" Clicked="OnCalculate" />
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame Padding="14" CornerRadius="16">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Sonuçlar" FontAttributes="Bold" />
+                    <Label x:Name="LblBmi" Text="BMI: -" FontSize="18" />
+                    <Label x:Name="LblBmiInfo" Text="Durum: -" />
+                    <Label x:Name="LblCalories" Text="Günlük Kalori (TDEE): -" FontSize="18" />
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

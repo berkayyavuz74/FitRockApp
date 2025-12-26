@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell
+    x:Class="FitRockApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:FitRockApp.Pages"
+
+    xmlns:pages="clr-namespace:FitRockApp.Pages"
+    Shell.FlyoutBehavior="Flyout"
+    Title="FitRock">
+
+    <!-- Menüde görünen sayfalar -->
+    <FlyoutItem Title="Dashboard" Route="dashboard">
+        <ShellContent ContentTemplate="{DataTemplate pages:DashboardPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Geçmiş" Route="history">
+        <ShellContent ContentTemplate="{DataTemplate pages:HistoryPage}" />
+    </FlyoutItem>
+    <FlyoutItem Title="Kronometre" Route="stopwatch">
+        <ShellContent ContentTemplate="{DataTemplate pages:StopwatchPage}" />
+    </FlyoutItem>
+
+
+    <!-- <FlyoutItem Title="Kronometre" Route="stopwatch">
+        <ShellContent ContentTemplate="{DataTemplate pages:StopwatchPage}" />
+    </FlyoutItem> -->
+    <FlyoutItem Title="BMI - Kalori" Route="bmi">
+        <ShellContent ContentTemplate="{DataTemplate pages:BmiCaloriesPage}" />
+    </FlyoutItem>
+    <ShellContent Title="Fitness Hareketleri"
+              ContentTemplate="{DataTemplate local:ExercisesPage}"
+              Route="exercises" />
+
+
+
+    <!-- <FlyoutItem Title="BMI - Kalori" Route="bmi">
+        <ShellContent ContentTemplate="{DataTemplate pages:BmiCaloriesPage}" />
+    </FlyoutItem> -->
+
+</Shell>

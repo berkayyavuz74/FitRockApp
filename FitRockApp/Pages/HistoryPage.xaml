@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="FitRockApp.Pages.HistoryPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Geçmiş">
+
+    <VerticalStackLayout Padding="16" Spacing="10">
+
+        <Button Text="Yenile"
+                Clicked="OnRefresh" />
+
+        <CollectionView x:Name="List">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,6">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Type}"
+                                   FontAttributes="Bold" />
+                            <Label Text="{Binding CreatedAt}" />
+                            <Label Text="{Binding Steps, StringFormat='Adım: {0}'}" />
+                            <Label Text="{Binding HeartRateBpm, StringFormat='Nabız: {0}'}" />
+                            <Label Text="{Binding Calories, StringFormat='Kalori: {0:0.0}'}" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </VerticalStackLayout>
+
+</ContentPage>
